@@ -1,0 +1,18 @@
+[package]
+name = "rust-agent"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sysinfo = "0.29"
+windows = { version = "0.52", features = ["Win32_System_SystemInformation", "Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_Security", "Win32_Graphics_Gdi"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.11", features = ["blocking", "json"] }
+sha2 = "0.10"
+hex = "0.4"
+winreg = "0.51"
+wry = "0.35"
+tao = "0.26"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1.7", features = ["v4", "serde"] }

@@ -1,0 +1,31 @@
+%YAML 1.1
+---
+# Suricata XDR Network Sensor Configuration (Phase 3)
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+    EXTERNAL_NET: "!$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+    SHELLCODE_PORTS: "!80"
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular # Can pipe to Kafka
+      filename: eve.json
+      types:
+        - alert:
+            payload: yes             # include payload
+            payload-printable: yes   # include printable payload
+        - http:
+            extended: yes            # More information
+        - dns:
+            query: yes
+            answer: yes
+        - tls:
+            extended: yes
+
+# XDR Specific Tuning: Forwarding to Ingestion API
+# A lightweight shipper like Filebeat or Fluentd will tail eve.json and push to /ingest
